@@ -45,6 +45,7 @@ Claude Code 전역 설정(에이전트·스킬·플러그인·전역 CLAUDE.md)�
 | `agents/` | 전역 에이전트 (`~/.claude/agents` 가 여기로 junction) |
 | `skills/` | 전역 스킬 (`~/.claude/skills` 가 여기로 junction) |
 | `CLAUDE.md` | 전역 지침 원본 (`~/.claude/CLAUDE.md` 로 복사) |
+| `CLAUDE-구조.md` | 전역 지침·프로젝트 md(`CLAUDE.local.md`, `.claude/rules`, `.claude/docs`) 구조 요약표 |
 | `project-skills/` | 프로젝트에 복사해 쓰는 스킬 원본 (설치 안 함) |
 | `sync.ps1` | 위 연결·복사 + 플러그인 목록(`$plugins`, `$marketplaces`)과 맞추기 |
 

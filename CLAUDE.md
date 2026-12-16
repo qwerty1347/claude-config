@@ -60,6 +60,7 @@
 
 - `~/.claude/agents`, `~/.claude/skills` 는 `<repo>/agents`, `<repo>/skills` 로의 junction 이다. 여기서 고치면 곧 repo 를 고친 것이다.
 - `~/.claude/CLAUDE.md` 는 `<repo>/CLAUDE.md` 의 **복사본**이다. 전역 지침을 바꿀 때는 `<repo>/CLAUDE.md` 를 고치고 `sync.ps1` 을 실행한다(복사본만 고치면 다음 sync 때 덮어써진다).
+- `<repo>/CLAUDE-구조.md` 는 이 지침과 프로젝트 md 구조의 요약표다. 이 지침이나 `sync.ps1` 의 섹션·경로·파일 규칙을 바꾸면 같은 커밋에서 이 문서도 고친다.
 - 플러그인 목록의 원본은 `<repo>/sync.ps1` 의 `$plugins`·`$marketplaces` 다. `/plugin` 으로 설치·삭제했으면 이 목록도 맞춘다.
 
 에이전트·스킬·플러그인을 추가·삭제·수정할 때(에이전트의 `skills:` 변경, 플러그인 켜기·끄기 포함):
