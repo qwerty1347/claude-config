@@ -103,7 +103,7 @@ agent-installer, agent-organizer, ai-writing-auditor, api-documenter, architect-
 | 플러그인 | 포함 스킬 | 용도 |
 |---|---|---|
 | frontend-design (Anthropic 공식) | frontend-design | 일반 UI 작업 기준 |
-| ui-ux-pro-max (MIT) | ui-ux-pro-max, banner-design, brand, design, design-system, slides, ui-styling | 디자인 데이터 검색, 요청할 때만 사용 (Python 필요) |
+| ui-ux-pro-max (MIT) | ui-ux-pro-max, banner-design, brand, design, design-system, slides, ui-styling | UI 작업에 적극 사용(`design` 이미지 생성은 요청 시만). Python 필요 |
 | skill-creator | skill-creator | 스킬 제작 |
 | ponytail | ponytail, -audit, -debt, -gain, -help, -review | 최소 변경 모드 |
 
