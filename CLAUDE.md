@@ -28,7 +28,6 @@
   - 예: `.claude/docs/261208 매칭등급/4 2차_계획서.md`, `5 2차_작업내역.md`
 - `CLAUDE.local.md` 한 줄: `- [YYMMDD] 무엇을 했는지 (티켓) — .claude/docs/YYMMDD 작업명/`
   - 상세 문서는 `@` 로 import 하지 않는다(매 세션 통째로 로드된다). 경로만 적는다.
-  - 200줄 가까이 되면 오래된 줄을 지운다(rules·docs 는 남는다).
 - rules 파일은 frontmatter `paths:` 에 그 작업에서 고친 파일을 적는다.
   ```
   ---
@@ -60,7 +59,7 @@
 
 - `~/.claude/agents`, `~/.claude/skills` 는 `<repo>/agents`, `<repo>/skills` 로의 junction 이다. 여기서 고치면 곧 repo 를 고친 것이다.
 - `~/.claude/CLAUDE.md` 는 `<repo>/CLAUDE.md` 의 **복사본**이다. 전역 지침을 바꿀 때는 `<repo>/CLAUDE.md` 를 고치고 `sync.ps1` 을 실행한다(복사본만 고치면 다음 sync 때 덮어써진다).
-- `<repo>/CLAUDE-구조.md` 는 이 지침과 프로젝트 md 구조의 요약표다. 이 지침이나 `sync.ps1` 의 섹션·경로·파일 규칙을 바꾸면 같은 커밋에서 이 문서도 고친다.
+- `<repo>/CLAUDE-구조.md` 는 이 지침과 프로젝트 md 구조의 요약표다. 이 지침이나 `sync.ps1` 의 섹션·경로·파일 규칙을 바꾸거나 에이전트·스킬·플러그인을 추가·삭제하면 같은 커밋에서 이 문서도 고친다.
 - 플러그인 목록의 원본은 `<repo>/sync.ps1` 의 `$plugins`·`$marketplaces` 다. `/plugin` 으로 설치·삭제했으면 이 목록도 맞춘다.
 
 에이전트·스킬·플러그인을 추가·삭제·수정할 때(에이전트의 `skills:` 변경, 플러그인 켜기·끄기 포함):
