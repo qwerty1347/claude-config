@@ -6,7 +6,6 @@
   - 일반 수정(스타일·문구·작은 컴포넌트 변경)은 메인 세션에서 `frontend-design` 스킬 기준으로 한다.
   - 새 화면·새 컴포넌트 작성, 화면 단위 개편만 `ui-designer` 에이전트(Agent 도구, `subagent_type: "ui-designer"`)에 맡긴다.
   - MR 전 UI 검토는 `web-design-guidelines` 스킬로 한다.
-  - 색·폰트·전체 스타일을 새로 정할 때는 `ui-ux-pro-max` 를 직접 호출한다.
 
 ## 계획서·작업 문서 (md)
 

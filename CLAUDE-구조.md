@@ -73,7 +73,7 @@
 | 플러그인 | 포함 스킬 | 용도 |
 |---|---|---|
 | frontend-design | frontend-design | 일반 UI 수정 기준 |
-| ui-ux-pro-max | ui-ux-pro-max, banner-design, brand, design, design-system, slides, ui-styling | 색·폰트·전체 스타일 새로 정할 때 |
+| ui-ux-pro-max | ui-ux-pro-max, banner-design, brand, design, design-system, slides, ui-styling | 디자인 데이터 검색(스타일·팔레트·폰트). 요청할 때만 사용 |
 | skill-creator | skill-creator | 스킬 제작 |
 | ponytail | ponytail, -audit, -debt, -gain, -help, -review | 최소 변경 모드 |
 
@@ -91,7 +91,7 @@
 
 | 섹션 | 요지 |
 |---|---|
-| 프론트엔드 UI 작업 | 기존 디자인 토큰·컴포넌트 우선. 일반 수정은 `frontend-design`, 새 화면은 `ui-designer` 에이전트, MR 전 검토는 `web-design-guidelines`, 새 스타일은 `ui-ux-pro-max` |
+| 프론트엔드 UI 작업 | 기존 디자인 토큰·컴포넌트 우선. 일반 수정은 `frontend-design`, 새 화면은 `ui-designer` 에이전트, MR 전 검토는 `web-design-guidelines` |
 | 계획서·작업 문서 (md) | 위 1·2번의 프로젝트 구조, 이름 규칙(아래 4번), 커밋할 때 기록 절차(아래 5번) |
 | 에이전트·스킬·플러그인 변경 | repo 가 원본. pull → 변경 → README 표·변경 이력 → 커밋. push 는 요청 시만 |
 | claude-config 저장소 커밋 계정 | 항상 `qwertys1347@gmail.com`. 아니면 커밋하지 않고 알림. `--global` 은 안 바꿈 |
