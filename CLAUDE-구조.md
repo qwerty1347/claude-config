@@ -27,6 +27,7 @@
   agents/                  ← 에이전트 원본 (*.md 1개 = 에이전트 1개)
   skills/<이름>/SKILL.md   ← 전역 스킬 원본
   project-skills/fastapi/  ← 프로젝트에 복사해 쓰는 스킬 (설치 안 함)
+  orca/<봇 이름>/          ← Orca 봇 백업 (SOUL·MEMORY·memory·skills, 복원법은 orca/README.md)
 
 [프로젝트]  git 프로젝트마다 (git 에서 제외: .git/info/exclude)
 <project>/

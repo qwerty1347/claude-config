@@ -47,6 +47,7 @@ Claude Code 전역 설정(에이전트·스킬·플러그인·전역 CLAUDE.md)�
 | `CLAUDE.md` | 전역 지침 원본 (`~/.claude/CLAUDE.md` 로 복사) |
 | `CLAUDE-구조.md` | 전역 지침·프로젝트 md(`CLAUDE.local.md`, `.claude/rules`, `.claude/docs`) 구조 요약표 |
 | `project-skills/` | 프로젝트에 복사해 쓰는 스킬 원본 (설치 안 함) |
+| `orca/` | Orca 봇(알랑이·코봉이) 파일 백업, 새 PC 복원법은 `orca/README.md` (설치 안 함) |
 | `sync.ps1` | 위 연결·복사 + 플러그인 목록(`$plugins`, `$marketplaces`)과 맞추기 |
 
 ## 에이전트 (33개)
