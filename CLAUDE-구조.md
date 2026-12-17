@@ -95,6 +95,7 @@
 | 프론트엔드 UI 작업 | 기존·신규 모두 `ui-ux-pro-max` 플러그인 스킬(`ui-ux-pro-max`·`design-system`·`ui-styling` 등) 적극 사용. 기존 토큰이 있으면 그에 맞게 고쳐 동화, 신규면 사람이 만든 UI 처럼. 일반 수정은 `frontend-design`, 새 화면은 `ui-designer` 에이전트, MR 전 검토는 `web-design-guidelines` |
 | 계획서·작업 문서 (md) | 위 1·2번의 프로젝트 구조, 이름 규칙(아래 4번), 커밋할 때 기록 절차(아래 5번) |
 | 에이전트·스킬·플러그인 변경 | repo 가 원본. pull → 변경 → README 표·변경 이력 → 커밋. push 는 요청 시만 |
+| Orca 봇 백업 | 모든 봇(새 봇 포함)의 SOUL·MEMORY·memory·skills 가 바뀌면 `orca/<봇 이름>/` 에 복사 → 커밋 → push. 공개 repo 라 사내 접속 정보는 가림 |
 | claude-config 저장소 커밋 계정 | 항상 `qwertys1347@gmail.com`. 아니면 커밋하지 않고 알림. `--global` 은 안 바꿈 |
 
 ## 4. 이름 규칙

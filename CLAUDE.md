@@ -76,6 +76,15 @@
 `<repo>/project-skills/`(프로젝트에 복사해 쓰는 스킬 원본, 예: fastapi)는 설치되지 않는다. 직접 갱신하고 README 「프로젝트 스킬」에 적는다.
 프로젝트 `.claude/` 안의 에이전트·스킬은 이 규칙의 대상이 아니다.
 
+## Orca 봇 백업 (claude-config repo)
+
+Orca 봇(`~/.orca/bots/<봇 폴더>`)은 모두 `<repo>/orca/<봇 이름>/` 에 백업한다. 새로 만든 봇도 포함한다. 봇 자신이 고치든 다른 세션이 고치든 같다.
+
+- 대상 파일: `SOUL.md`, `MEMORY.md`, `memory/`, `skills/`. `bot.json`·`AGENTS.md`·`CLAUDE.md` 는 Orca 가 만드니 넣지 않는다.
+- 이 파일이 바뀌면(새 봇 생성 포함) 그 턴 안에: `git -C <repo> pull` → 복사 → 새 봇이면 `<repo>/orca/README.md` 표에 한 줄 추가 → 커밋 → **push 까지** 한다. 커밋 메시지: `Orca 봇 백업: <봇 이름> — <무엇을 바꿨는지>`.
+- 공개 저장소다. 올리기 전에 비밀(토큰·비밀번호)이 없는지 보고, 사내 GitLab 호스트·계정 같은 사내 접속 정보는 `<사내 GitLab 호스트>`, `<계정>` 같은 자리표시로 가린다(원본 봇 파일은 그대로 둔다).
+- 커밋 계정은 아래 규칙을 따른다.
+
 ## claude-config 저장소 커밋 계정
 
 `<repo>` 의 git 커밋은 **항상 `qwertys1347` 계정**(`qwertys1347@gmail.com`)으로 한다.

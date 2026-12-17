@@ -23,4 +23,4 @@ Orca 봇의 성격·기억·스킬 파일 백업. 새 PC에서 같은 봇을 다
 - 알랑이 팝업 경로에 `C:\Users\gng`가 들어 있다(`skills/big-alert/SKILL.md`, automation 프롬프트). 사용자 이름이 다르면 고친다.
 - `Alangi.exe`는 `Alangi.cs`에서 빌드한 것. 다시 빌드하는 법은 `skills/big-alert/SKILL.md`.
 - 팝업 "확인" 기록(`%LOCALAPPDATA%\Alangi\*.ack`)은 PC마다 따로라 옮기지 않는다.
-- 봇에서 바뀐 내용은 자동으로 여기 반영되지 않는다. 다시 백업하려면 알랑이에게 요청한다.
+- 봇 파일이 바뀌면 그때마다 여기 복사하고 커밋·push 한다(전역 `CLAUDE.md` 「Orca 봇 백업」 규칙, 새 봇 포함).
