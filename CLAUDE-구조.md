@@ -49,7 +49,7 @@
 |---|---|---|
 | 원본에서 바꾼 것 | `ui-designer`, `fastapi-developer` | 새 화면·컴포넌트는 `ui-designer` 에 맡긴다(전역 UI 규칙) |
 | 직접 만든 것 (리팩토링 파이프라인) | `legacy-analyzer` → `refactoring-strategist` → `refactoring-engineer` → `modernization-reviewer` | 진단 → 전략 → 실행 → 검토 |
-| 코드 품질·리뷰 | `code-reviewer`, `security-auditor`, `architect-reviewer`, `qa-expert`, `test-automator`, `ui-ux-tester`, `refactoring-specialist` | `agent-review` 스킬이 /code-review·security-auditor·ui-ux-tester 를 병렬 실행 |
+| 코드 품질·리뷰 | `code-reviewer`, `security-auditor`, `architect-reviewer`, `qa-expert`, `test-automator`, `ui-ux-tester`, `refactoring-specialist` | `pre-mr-review` 스킬이 /code-review·security-auditor·ui-ux-tester 를 병렬 실행 |
 | 인프라·성능 | `docker-expert`, `deployment-engineer`, `dependency-manager`, `performance-engineer`, `performance-monitor`, `microservices-architect`, `webhook-engineer` | |
 | 문서·글 | `api-documenter`, `readme-generator`, `ai-writing-auditor`, `prompt-engineer` | |
 | 멀티 에이전트·지식 관리 | `agent-organizer`, `multi-agent-coordinator`, `task-distributor`, `workflow-orchestrator`, `context-manager`, `memory-curator`, `knowledge-synthesizer`, `error-coordinator` | |
@@ -59,7 +59,7 @@
 
 | 스킬 | 용도 |
 |---|---|
-| `agent-review` | 커밋·MR 전 깊은 리뷰(통합 테스트·병렬 리뷰·재현·dev 확인·보고서) |
+| `pre-mr-review` | MR 전 셀프 리뷰(통합 테스트·병렬 리뷰·재현·dev 확인·보고서·터미널 요약 표) |
 | `api-doc` | Laravel API 명세서 HTML |
 | `autoprompt` | 요청을 프롬프트로 다듬기 |
 | `excalidraw-diagram-generator` | Excalidraw 다이어그램 |
@@ -94,7 +94,7 @@
 |---|---|
 | 프론트엔드 UI 작업 | 기존·신규 모두 `ui-ux-pro-max` 플러그인 스킬(`ui-ux-pro-max`·`design-system`·`ui-styling` 등) 적극 사용. 기존 토큰이 있으면 그에 맞게 고쳐 동화, 신규면 사람이 만든 UI 처럼. 일반 수정은 `frontend-design`, 새 화면은 `ui-designer` 에이전트, MR 전 검토는 `web-design-guidelines` |
 | 계획서·작업 문서 (md) | 위 1·2번의 프로젝트 구조, 이름 규칙(아래 4번), 커밋할 때 기록 절차(아래 5번) |
-| 커밋 전 코드 리뷰 | 모든 git 프로젝트(claude-config 제외). 커밋 전 `/agent-review` — 통과하면 커밋, 지적이 있으면 커밋 안 함. MR 리뷰는 `/agent-review <MR번호>` |
+| MR 전 코드 리뷰 | 모든 git 프로젝트(claude-config 제외). 커밋은 리뷰 없이, MR 만들기 전 `/pre-mr-review` 한 번(셀프 리뷰). 보고서 `코드리뷰/`·바탕화면 + 터미널 표. 확인된 HIGH 면 MR 보류, 나머지는 MR 본문 「남은 지적」 |
 | 에이전트·스킬·플러그인 변경 | repo 가 원본. pull → 변경 → README 표·변경 이력 → 커밋. push 는 요청 시만 |
 | Orca 봇 백업 | 모든 봇(새 봇 포함)의 SOUL·MEMORY·memory·skills 가 바뀌면 `orca/<봇 이름>/` 에 복사 → 커밋 → push. 공개 repo 라 사내 접속 정보는 가림 |
 | claude-config 저장소 커밋 계정 | 항상 `qwertys1347@gmail.com`. 아니면 커밋하지 않고 알림. `--global` 은 안 바꿈 |
@@ -115,7 +115,8 @@
 | 시점 | 할 일 |
 |---|---|
 | 작업 시작 | `.claude/docs/YYMMDD 작업명/` 에 계획서 작성 |
-| 커밋할 때 | ⓪ `/agent-review` 통과(못 하면 커밋 안 함) ① 형식 안 맞는 md 를 작업 폴더로 옮기고 이름 정리 ② 작업내역 갱신 ③ `CLAUDE.local.md` 맨 위 한 줄 ④ rules 작성(`paths` 는 `git show --name-only HEAD`) ⑤ 결과 보고 |
+| 커밋할 때 | ① 형식 안 맞는 md 를 작업 폴더로 옮기고 이름 정리 ② 작업내역 갱신 ③ `CLAUDE.local.md` 맨 위 한 줄 ④ rules 작성(`paths` 는 `git show --name-only HEAD`) ⑤ 결과 보고 |
+| MR 만들 때 | `/pre-mr-review <브랜치>` → 확인된 HIGH 없으면 MR(남은 지적은 본문에) |
 | 커밋 없이 끝남 | "기록해줘" 하면 같은 절차 |
 | 전역 지침 변경 | repo `CLAUDE.md` 수정 → `sync.ps1` → (구조가 바뀌면) 이 문서 수정 → 커밋 |
 

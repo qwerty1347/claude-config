@@ -76,7 +76,7 @@ agent-installer, agent-organizer, ai-writing-auditor, api-documenter, architect-
 
 | 스킬 | 출처 | 용도 |
 |---|---|---|
-| agent-review | 직접 제작 | 커밋·MR 전 깊은 리뷰: 통합 테스트 → /code-review·security-auditor(·ui-ux-tester) 병렬 → 재현·dev 읽기 확인 → `코드리뷰/` 보고서 |
+| pre-mr-review | 직접 제작 | MR 전 셀프 리뷰: 통합 테스트 → /code-review·security-auditor(·ui-ux-tester) 병렬 → 재현·dev 읽기 확인 → `코드리뷰/`·바탕화면 보고서 + 터미널 요약 표 (구 agent-review) |
 | api-doc | 직접 제작 | Laravel API 명세서 HTML |
 | autoprompt | 직접 제작 | 요청을 프롬프트로 다듬기 |
 | excalidraw-diagram-generator | 직접 제작 | Excalidraw 다이어그램 |
@@ -116,6 +116,7 @@ agent-installer, agent-organizer, ai-writing-auditor, api-documenter, architect-
 
 > 2026-11-10 이전 항목은 파일 수정일·플러그인 `installedAt`·git 이력으로 복원했다(실제 작업일과 하루 이틀 다를 수 있다).
 
+- [2026-12-18] 스킬 이름 변경: agent-review → pre-mr-review, MR 전 셀프 리뷰 용도로 정리(보고서 바탕화면 복사·터미널 요약 표 9단계 추가), 전역 규칙 「커밋 전 리뷰」→「MR 전 코드 리뷰」 — `skills/pre-mr-review/`, `CLAUDE.md`
 - [2026-12-18] agent-review: MR38 검증 반영 — code-reviewer 갈래 제거(고유 지적 0건, 그 일은 메인 4단계로), 컨테이너 테스트는 head 사본 docker cp, 금지 경로↔라우트 대조·마이그레이션 이력 확인·반대 지적 재현 판정·버린 지적 절 추가 — `skills/agent-review/SKILL.md`, `skills/agent-review/references/report-template.md`
 - [2026-12-18] agent-review 확장: MR 범위·통합 테스트·명세(계획서) 대조·내장 /code-review 갈래·새 경로 dev GET 검사·지적 재현·보고서 템플릿 — `skills/agent-review/SKILL.md`, `skills/agent-review/references/report-template.md`
 - [2026-11-10] api-doc 명세서 출력 위치 harness → claude-config `docs/`(gitignore), 플러그인 frontend-design·ui-ux-pro-max 를 user 범위로 설치 — `skills/api-doc/`, `sync.ps1`
