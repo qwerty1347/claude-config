@@ -44,11 +44,12 @@ class Alangi
         };
         f.Controls.AddRange(new Control[] { bar, tag, t, d, ok });
         if (string.IsNullOrEmpty(ackPath)) {
-            var done = new Button { Text = "완료", FlatStyle = FlatStyle.Flat, BackColor = Color.White, ForeColor = accent,
+            Color green = Color.FromArgb(22, 128, 61);
+            var done = new Button { Text = "완료", FlatStyle = FlatStyle.Flat, BackColor = Color.White, ForeColor = green,
                 Cursor = Cursors.Hand, Font = new Font("Malgun Gothic", 10, FontStyle.Bold),
                 Size = new Size(120, 38), Location = new Point(244, 154) };
-            done.FlatAppearance.BorderColor = accent;
-            done.FlatAppearance.MouseOverBackColor = Color.FromArgb(232, 238, 251);
+            done.FlatAppearance.BorderColor = green;
+            done.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 244, 234);
             done.Click += (s, e) => {
                 string name = title;
                 foreach (char c in System.IO.Path.GetInvalidFileNameChars()) name = name.Replace(c, '_');
