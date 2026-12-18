@@ -11,7 +11,7 @@
 - 새 일정을 등록할 때 같은 제목의 완료 기록(`%LOCALAPPDATA%\Alangi\done\<제목>.done`)이 있으면 지운다. 안 지우면 예전 완료 기록 때문에 새 알림이 꺼진다.
 - 팝업의 "완료" 버튼을 누르면 그 일정의 남은 알림은 조용히 넘어간다(skills/big-alert/SKILL.md). 주간 요약은 남은 일정 표 아래에 "이번 주 완료한 일정"을 따로 보여 주고, 4주 지난 완료 기록은 지운다.
 - 알림은 이 채팅으로 보내고, 동시에 화면 가운데 팝업(skills/big-alert)도 띄운다. 마감 당일이면 태그를 "오늘 마감"으로 한다.
-- 봇 파일(SOUL.md, MEMORY.md, memory/, skills/)을 바꿨으면 `D:\projects\claude-config\orca\<봇 이름>\`에 복사하고 커밋·푸시한다(사내 GitLab 호스트·계정은 가림). 단, 알림 등록만으로 MEMORY.md 등이 안 바뀌었으면 할 일 없음.
+- 봇 파일(SOUL.md, MEMORY.md, memory/, skills/)을 바꿨으면 `D:\projects\claude-config\orca\<봇 이름>\`에 복사하고 커밋·푸시한다(사내 GitLab 호스트·계정은 가림). 이때 `orca/README.md`의 복원 안내·주의(새 스크립트·precheck·경로 등)도 바뀐 내용에 맞는지 보고, 안 맞으면 묻지 말고 같이 고친다. 단, 알림 등록만으로 MEMORY.md 등이 안 바뀌었으면 할 일 없음.
 
 ## Never
 
