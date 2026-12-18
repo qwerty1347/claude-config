@@ -49,7 +49,7 @@
 |---|---|---|
 | 원본에서 바꾼 것 | `ui-designer`, `fastapi-developer` | 새 화면·컴포넌트는 `ui-designer` 에 맡긴다(전역 UI 규칙) |
 | 직접 만든 것 (리팩토링 파이프라인) | `legacy-analyzer` → `refactoring-strategist` → `refactoring-engineer` → `modernization-reviewer` | 진단 → 전략 → 실행 → 검토 |
-| 코드 품질·리뷰 | `code-reviewer`, `security-auditor`, `architect-reviewer`, `qa-expert`, `test-automator`, `ui-ux-tester`, `refactoring-specialist` | `agent-review` 스킬이 code-reviewer·security-auditor·ui-ux-tester 를 병렬 실행 |
+| 코드 품질·리뷰 | `code-reviewer`, `security-auditor`, `architect-reviewer`, `qa-expert`, `test-automator`, `ui-ux-tester`, `refactoring-specialist` | `agent-review` 스킬이 /code-review·code-reviewer·security-auditor·ui-ux-tester 를 병렬 실행 |
 | 인프라·성능 | `docker-expert`, `deployment-engineer`, `dependency-manager`, `performance-engineer`, `performance-monitor`, `microservices-architect`, `webhook-engineer` | |
 | 문서·글 | `api-documenter`, `readme-generator`, `ai-writing-auditor`, `prompt-engineer` | |
 | 멀티 에이전트·지식 관리 | `agent-organizer`, `multi-agent-coordinator`, `task-distributor`, `workflow-orchestrator`, `context-manager`, `memory-curator`, `knowledge-synthesizer`, `error-coordinator` | |
@@ -59,7 +59,7 @@
 
 | 스킬 | 용도 |
 |---|---|
-| `agent-review` | MR 전 리뷰·보안·화면 검토 병렬 실행 |
+| `agent-review` | 커밋·MR 전 깊은 리뷰(통합 테스트·병렬 리뷰·재현·dev 확인·보고서) |
 | `api-doc` | Laravel API 명세서 HTML |
 | `autoprompt` | 요청을 프롬프트로 다듬기 |
 | `excalidraw-diagram-generator` | Excalidraw 다이어그램 |

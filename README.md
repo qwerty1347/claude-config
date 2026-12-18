@@ -76,7 +76,7 @@ agent-installer, agent-organizer, ai-writing-auditor, api-documenter, architect-
 
 | 스킬 | 출처 | 용도 |
 |---|---|---|
-| agent-review | 직접 제작 | MR 전 code-reviewer·security-auditor·ui-ux-tester 병렬 실행 |
+| agent-review | 직접 제작 | 커밋·MR 전 깊은 리뷰: 통합 테스트 → /code-review·code-reviewer·security-auditor(·ui-ux-tester) 병렬 → 재현·dev 읽기 확인 → `코드리뷰/` 보고서 |
 | api-doc | 직접 제작 | Laravel API 명세서 HTML |
 | autoprompt | 직접 제작 | 요청을 프롬프트로 다듬기 |
 | excalidraw-diagram-generator | 직접 제작 | Excalidraw 다이어그램 |
@@ -116,6 +116,7 @@ agent-installer, agent-organizer, ai-writing-auditor, api-documenter, architect-
 
 > 2026-11-10 이전 항목은 파일 수정일·플러그인 `installedAt`·git 이력으로 복원했다(실제 작업일과 하루 이틀 다를 수 있다).
 
+- [2026-12-18] agent-review 확장: MR 범위·통합 테스트·명세(계획서) 대조·내장 /code-review 갈래·새 경로 dev GET 검사·지적 재현·보고서 템플릿 — `skills/agent-review/SKILL.md`, `skills/agent-review/references/report-template.md`
 - [2026-11-10] api-doc 명세서 출력 위치 harness → claude-config `docs/`(gitignore), 플러그인 frontend-design·ui-ux-pro-max 를 user 범위로 설치 — `skills/api-doc/`, `sync.ps1`
 - [2026-11-10] 프로젝트 스킬 원본 추가: fastapi (공식판, claude-admin 에서 복사, 전역 설치 안 함) — `project-skills/fastapi`
 - [2026-11-10] ui-designer 본문 재작성, `skills:` 에 frontend-design·emil-design-eng — `agents/ui-designer.md`
