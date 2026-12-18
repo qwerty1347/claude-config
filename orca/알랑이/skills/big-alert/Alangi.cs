@@ -1,4 +1,5 @@
-// 알랑이 알림 창. 사용법: Alangi.exe "<제목>" "<기한>" ["<태그>"] ["<확인 기록 파일>"]
+﻿// 알랑이 알림 창. 사용법: Alangi.exe "<제목>" "<기한>" ["<태그>"] ["<확인 기록 파일>"]
+// 확인 기록 파일이 없으면(일정 알림) "완료" 버튼도 보인다. 누르면 %LOCALAPPDATA%\Alangi\done\<제목>.done 을 만들어 이후 알림을 끈다.
 using System;
 using System.Drawing;
 using System.Windows.Forms;
@@ -42,6 +43,21 @@ class Alangi
             f.Close();
         };
         f.Controls.AddRange(new Control[] { bar, tag, t, d, ok });
+        if (string.IsNullOrEmpty(ackPath)) {
+            var done = new Button { Text = "완료", FlatStyle = FlatStyle.Flat, BackColor = Color.White, ForeColor = accent,
+                Cursor = Cursors.Hand, Font = new Font("Malgun Gothic", 10, FontStyle.Bold),
+                Size = new Size(120, 38), Location = new Point(244, 154) };
+            done.FlatAppearance.BorderColor = accent;
+            done.FlatAppearance.MouseOverBackColor = Color.FromArgb(232, 238, 251);
+            done.Click += (s, e) => {
+                string name = title;
+                foreach (char c in System.IO.Path.GetInvalidFileNameChars()) name = name.Replace(c, '_');
+                string dir = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Alangi", "done");
+                try { System.IO.Directory.CreateDirectory(dir); System.IO.File.WriteAllText(System.IO.Path.Combine(dir, name + ".done"), DateTime.Now.ToString("o")); } catch { }
+                f.Close();
+            };
+            f.Controls.Add(done);
+        }
         f.AcceptButton = ok;
         f.Shown += (s, e) => { f.Activate(); ok.Focus(); };
         Application.Run(f);
