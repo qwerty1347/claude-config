@@ -81,6 +81,11 @@
 - 「확인됨」 HIGH 가 있으면 MR 을 만들지 않고 보고한다 — 고칠지 사용자가 정한다. 그 밖의 지적(MEDIUM·LOW·추정·설계 미정)은 MR 본문 「남은 지적」에 적고 MR 을 만든다.
 - 사용자가 이번에는 리뷰를 건너뛰라고 하면 건너뛴다.
 
+## superpowers 플러그인
+
+- superpowers 스킬은 사용자가 지정할 때만 쓴다(예: "superpowers 로 해줘", `/superpowers:brainstorming`). 지정하지 않으면 세션 시작 안내가 있어도 스스로 부르지 않는다.
+- 지정한 작업에서는 superpowers 지침을 그대로 따른다. 이 문서의 계획서·작업 문서, 커밋 기록 절차, MR 전 코드 리뷰 규칙이나 ponytail 과 다르면 superpowers 가 우선한다.
+
 ## 에이전트·스킬·플러그인 변경 (claude-config repo)
 
 전역 에이전트·스킬·플러그인·이 지침은 claude-config repo 가 원본이고 여러 PC 가 git 으로 공유한다.

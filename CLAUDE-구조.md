@@ -97,6 +97,7 @@
 | 계획서·작업 문서 (md) | 위 1·2번의 프로젝트 구조, 이름 규칙(아래 4번), 커밋할 때 기록 절차(아래 5번) |
 | 코드를 고칠 때 주석도 맞춘다 | 기능을 바꾸면(리뷰·피드백 반영 포함) 관련 주석·docstring·SQL/설정 주석도 같은 변경에서 고친다(grep 으로 다른 파일까지). 적용된 마이그레이션·남 담당 파일은 고치지 않고 보고 |
 | MR 전 코드 리뷰 | 모든 git 프로젝트(claude-config 제외). 커밋은 리뷰 없이, MR 만들기 전 `/pre-mr-review` 한 번(셀프 리뷰). 보고서 `코드리뷰/`·바탕화면 + 터미널 표. 확인된 HIGH 면 MR 보류, 나머지는 MR 본문 「남은 지적」 |
+| superpowers 플러그인 | 사용자가 지정할 때만 사용("superpowers 로 해줘" 등). 지정한 작업은 superpowers 지침 그대로(문서 `docs/superpowers/`·커밋·리뷰 포함), 전역 규칙·ponytail 보다 우선 |
 | 에이전트·스킬·플러그인 변경 | repo 가 원본. pull → 변경 → README 표·변경 이력 → 커밋. push 는 요청 시만 |
 | Orca 봇 백업 | 모든 봇(새 봇 포함)의 SOUL·MEMORY·memory·skills 가 바뀌면 `orca/<봇 이름>/` 에 복사 → `orca/README.md` 복원 안내도 맞춤 → 커밋 → push. 공개 repo 라 사내 접속 정보는 가림 |
 | claude-config 저장소 커밋 계정 | 항상 `qwertys1347@gmail.com`. 아니면 커밋하지 않고 알림. `--global` 은 안 바꿈 |
