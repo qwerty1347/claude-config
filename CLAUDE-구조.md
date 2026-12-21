@@ -31,7 +31,7 @@
 
 [프로젝트]  git 프로젝트마다 (git 에서 제외: .git/info/exclude)
 <project>/
-  CLAUDE.local.md                  ← 작업 한 줄 목록 + 꼭 지킬 결정
+  CLAUDE.local.md                  ← 작업 목록(지금·흐름) + 꼭 지킬 것
   .claude/rules/YYMMDD_작업명.md    ← 핵심 결정·주의점 + 상세 경로
   .claude/docs/YYMMDD_작업명/       ← 작업 1건 = 폴더 1개
     1_xxx_계획서.md
@@ -84,7 +84,7 @@
 |---|---|---|---|
 | `CLAUDE.md` (원본) | repo | 직접 읽히지 않음 | 전역 지침. 고칠 땐 여기를 고치고 `sync.ps1` |
 | `CLAUDE.md` (복사본) | `~/.claude/` | 모든 세션 시작 시 | 원본과 같음. 직접 고치지 않는다(다음 sync 때 덮어씀) |
-| `CLAUDE.local.md` | 프로젝트 루트 | 그 프로젝트 세션 시작 시 | `- [YYMMDD] 무엇을 했는지 (티켓) — .claude/docs/YYMMDD_작업명/` 한 줄씩, 최신이 위 |
+| `CLAUDE.local.md` | 프로젝트 루트 | 그 프로젝트 세션 시작 시 | `- [YYMMDD] 작업 (티켓, MR) — .claude/docs/YYMMDD_작업명/` + 하위 「지금」·「흐름」(날짜별, 폐기·되돌림 표시), 최신이 위. 아래에 「꼭 지킬 것」 |
 | `.claude/rules/YYMMDD_작업명.md` | 프로젝트 | frontmatter `paths:` 의 파일을 읽거나 고칠 때 | 핵심 결정·주의점 몇 줄 + 상세 문서 경로 |
 | `.claude/docs/YYMMDD_작업명/*.md` | 프로젝트 | 자동 로드 안 됨(경로만 참조) | 계획서·작업내역·코드리뷰 상세 |
 
@@ -118,7 +118,7 @@
 | 시점 | 할 일 |
 |---|---|
 | 작업 시작 | `.claude/docs/YYMMDD_작업명/` 에 계획서 작성 |
-| 커밋할 때 | ① 형식 안 맞는 md 를 작업 폴더로 옮기고 이름 정리 ② 작업내역 갱신 ③ `CLAUDE.local.md` 맨 위 한 줄 ④ rules 작성(`paths` 는 `git show --name-only HEAD`) ⑤ 결과 보고 |
+| 커밋할 때 | ① 형식 안 맞는 md 를 작업 폴더로 옮기고 이름 정리 ② 작업내역 갱신 ③ `CLAUDE.local.md` 맨 위에 작업(지금·흐름) ④ rules 작성(`paths` 는 `git show --name-only HEAD`) ⑤ 결과 보고 |
 | MR 만들 때 | `/pre-mr-review <브랜치>` → 확인된 HIGH 없으면 MR(남은 지적은 본문에) |
 | 커밋 없이 끝남 | "기록해줘" 하면 같은 절차 |
 | 전역 지침 변경 | repo `CLAUDE.md` 수정 → `sync.ps1` → (구조가 바뀌면) 이 문서 수정 → 커밋 |
