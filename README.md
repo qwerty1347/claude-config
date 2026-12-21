@@ -107,6 +107,7 @@ agent-installer, agent-organizer, ai-writing-auditor, api-documenter, architect-
 | ui-ux-pro-max (MIT) | ui-ux-pro-max, banner-design, brand, design, design-system, slides, ui-styling | UI 작업에 적극 사용(`design` 이미지 생성은 요청 시만). Python 필요 |
 | skill-creator | skill-creator | 스킬 제작 |
 | ponytail | ponytail, -audit, -debt, -gain, -help, -review | 최소 변경 모드 |
+| superpowers (Anthropic 공식 마켓) | brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, subagent-driven-development, using-git-worktrees, requesting-code-review 등 15개 | 설계→계획→TDD→리뷰 개발 워크플로 |
 
 ## UI 작업 규칙
 
@@ -116,6 +117,7 @@ agent-installer, agent-organizer, ai-writing-auditor, api-documenter, architect-
 
 > 2026-11-10 이전 항목은 파일 수정일·플러그인 `installedAt`·git 이력으로 복원했다(실제 작업일과 하루 이틀 다를 수 있다).
 
+- [2026-12-21] 플러그인 설치: superpowers 7.0.2 — `sync.ps1`
 - [2026-12-18] 스킬 이름 변경: agent-review → pre-mr-review, MR 전 셀프 리뷰 용도로 정리(보고서 바탕화면 복사·터미널 요약 표 9단계 추가), 전역 규칙 「커밋 전 리뷰」→「MR 전 코드 리뷰」 — `skills/pre-mr-review/`, `CLAUDE.md`
 - [2026-12-18] agent-review: MR38 검증 반영 — code-reviewer 갈래 제거(고유 지적 0건, 그 일은 메인 4단계로), 컨테이너 테스트는 head 사본 docker cp, 금지 경로↔라우트 대조·마이그레이션 이력 확인·반대 지적 재현 판정·버린 지적 절 추가 — `skills/agent-review/SKILL.md`, `skills/agent-review/references/report-template.md`
 - [2026-12-18] agent-review 확장: MR 범위·통합 테스트·명세(계획서) 대조·내장 /code-review 갈래·새 경로 dev GET 검사·지적 재현·보고서 템플릿 — `skills/agent-review/SKILL.md`, `skills/agent-review/references/report-template.md`

@@ -16,6 +16,7 @@ $plugins = @(
     'ui-ux-pro-max@ui-ux-pro-max-skill'
     'skill-creator@claude-plugins-official'
     'ponytail@ponytail'
+    'superpowers@claude-plugins-official'
 )
 
 $repo = $PSScriptRoot

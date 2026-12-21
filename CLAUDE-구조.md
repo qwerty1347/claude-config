@@ -77,6 +77,7 @@
 | ui-ux-pro-max | ui-ux-pro-max, banner-design, brand, design, design-system, slides, ui-styling | UI 작업에 적극 사용. `design` 의 이미지 생성(유료 API)은 요청 시만 |
 | skill-creator | skill-creator | 스킬 제작 |
 | ponytail | ponytail, -audit, -debt, -gain, -help, -review | 최소 변경 모드 |
+| superpowers (Anthropic 공식 마켓) | brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, subagent-driven-development, using-git-worktrees, requesting-code-review 등 15개 | 설계→계획→TDD→리뷰 개발 워크플로 |
 
 ## 2. 파일별 역할
 
