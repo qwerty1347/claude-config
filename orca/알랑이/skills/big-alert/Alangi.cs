@@ -29,12 +29,14 @@ class Alangi
         var t = new Label { Text = title, ForeColor = ink, AutoEllipsis = true,
             Font = new Font("Malgun Gothic", 17, FontStyle.Bold), Location = new Point(30, 48), Size = new Size(460, 64) };
         var d = new Label { Text = due, ForeColor = muted, AutoSize = true,
-            Font = new Font("Malgun Gothic", 11), Location = new Point(32, 116) };
+            Font = new Font("Malgun Gothic", 11), Location = new Point(32, 116),
+            MaximumSize = new Size(860, 0) }; // 긴 줄은 창을 넓혀 한 줄로, 그래도 넘치면 다음 줄로
         int extra = Math.Max(0, d.PreferredHeight - 22); // 줄이 늘어난 만큼 창과 버튼을 내린다
-        f.ClientSize = new Size(520, 210 + extra);
+        int wide = Math.Max(0, d.PreferredWidth - 460); // 가장 긴 줄만큼 창을 넓힌다
+        f.ClientSize = new Size(520 + wide, 210 + extra);
         var ok = new Button { Text = "확인", FlatStyle = FlatStyle.Flat, BackColor = ink, ForeColor = Color.White,
             Cursor = Cursors.Hand, Font = new Font("Malgun Gothic", 10, FontStyle.Bold),
-            Size = new Size(120, 38), Location = new Point(376, 154 + extra) };
+            Size = new Size(120, 38), Location = new Point(376 + wide, 154 + extra) };
         ok.FlatAppearance.BorderSize = 0;
         ok.FlatAppearance.MouseOverBackColor = Color.FromArgb(60, 60, 64);
         ok.Click += (s, e) => {
@@ -49,7 +51,7 @@ class Alangi
             Color green = Color.FromArgb(22, 128, 61);
             var done = new Button { Text = "완료", FlatStyle = FlatStyle.Flat, BackColor = green, ForeColor = Color.White,
                 Cursor = Cursors.Hand, Font = new Font("Malgun Gothic", 10, FontStyle.Bold),
-                Size = new Size(120, 38), Location = new Point(244, 154 + extra) };
+                Size = new Size(120, 38), Location = new Point(244 + wide, 154 + extra) };
             done.FlatAppearance.BorderSize = 0;
             done.FlatAppearance.MouseOverBackColor = Color.FromArgb(17, 102, 49);
             done.Click += (s, e) => {
