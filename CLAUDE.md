@@ -26,6 +26,9 @@
 ```
 
 - 계획서는 작업을 시작할 때 `.claude/docs/YYMMDD 작업명/` 에 쓴다.
+- 계획서뿐 아니라 프로젝트 작업 중 Claude 가 새로 만드는 md(분석 메모·조사 결과·정리 문서 등)도 모두 같은 작업 폴더에 `N 제목_종류.md` 로 만든다.
+  - 제외: 이름·위치가 다른 규칙이나 도구로 정해진 md(`CLAUDE.md`·`CLAUDE.local.md`·`README.md`·rules·에이전트·`SKILL.md`·메모리·`/pre-mr-review` 보고서 등).
+- 프로젝트 밖(git 프로젝트가 아닌 곳)에서 새로 만드는 md 는 바탕화면(`[Environment]::GetFolderPath('Desktop')`)에 `YYMMDD 제목.md` 로 만든다. 위 제외 대상은 그대로 둔다.
 - 같은 작업을 다시 손볼 때는 새 폴더를 만들지 않고 같은 폴더에 다음 번호로 `N 차수_종류.md` 를 추가한다. 날짜가 바뀌어도 폴더 이름은 그대로 둔다.
   - 예: `.claude/docs/261208 매칭등급/4 2차_계획서.md`, `5 2차_작업내역.md`
 - `CLAUDE.local.md` 한 줄: `- [YYMMDD] 무엇을 했는지 (티켓) — .claude/docs/YYMMDD 작업명/`
