@@ -14,24 +14,25 @@
 
 목적: 세션이 바뀌어도 다음 세션이 이전 작업(무엇을·왜 바꿨는지)을 알고 작업하게 한다.
 대상은 git 프로젝트. 날짜는 모두 `YYMMDD`(만드는 날 기준).
+파일·폴더 이름의 단어는 공백 대신 `_` 로 잇는다(예: `261221_게시판_ERD.md`, `.claude/docs/261221_게시판_ERD/1_게시판_계획서.md`).
 
 ```
 <project>/
   CLAUDE.local.md                  ← 세션 시작 시 항상 로드. 작업 한 줄 목록(최신이 위) + 꼭 지킬 결정 몇 줄
   .claude/rules/YYMMDD_작업명.md    ← paths 의 파일을 읽거나 고칠 때 자동 로드. 핵심 결정·주의점 + 상세 경로
-  .claude/docs/YYMMDD 작업명/       ← 상세. 작업 1건 = 폴더 1개 (티켓 있으면 `YYMMDD AX-123 작업명`)
-    1 xxx_계획서.md
-    2 xxx_작업내역.md
-    3 xxx_코드리뷰.md
+  .claude/docs/YYMMDD_작업명/       ← 상세. 작업 1건 = 폴더 1개 (티켓 있으면 `YYMMDD_AX-123_작업명`)
+    1_xxx_계획서.md
+    2_xxx_작업내역.md
+    3_xxx_코드리뷰.md
 ```
 
-- 계획서는 작업을 시작할 때 `.claude/docs/YYMMDD 작업명/` 에 쓴다.
-- 계획서뿐 아니라 프로젝트 작업 중 Claude 가 새로 만드는 md(분석 메모·조사 결과·정리 문서 등)도 모두 같은 작업 폴더에 `N 제목_종류.md` 로 만든다.
+- 계획서는 작업을 시작할 때 `.claude/docs/YYMMDD_작업명/` 에 쓴다.
+- 계획서뿐 아니라 프로젝트 작업 중 Claude 가 새로 만드는 md(분석 메모·조사 결과·정리 문서 등)도 모두 같은 작업 폴더에 `N_제목_종류.md` 로 만든다.
   - 제외: 이름·위치가 다른 규칙이나 도구로 정해진 md(`CLAUDE.md`·`CLAUDE.local.md`·`README.md`·rules·에이전트·`SKILL.md`·메모리·`/pre-mr-review` 보고서 등).
-- 프로젝트 밖(git 프로젝트가 아닌 곳)에서 새로 만드는 md 는 바탕화면(`[Environment]::GetFolderPath('Desktop')`)에 `YYMMDD 제목.md` 로 만든다. 위 제외 대상은 그대로 둔다.
-- 같은 작업을 다시 손볼 때는 새 폴더를 만들지 않고 같은 폴더에 다음 번호로 `N 차수_종류.md` 를 추가한다. 날짜가 바뀌어도 폴더 이름은 그대로 둔다.
-  - 예: `.claude/docs/261208 매칭등급/4 2차_계획서.md`, `5 2차_작업내역.md`
-- `CLAUDE.local.md` 한 줄: `- [YYMMDD] 무엇을 했는지 (티켓) — .claude/docs/YYMMDD 작업명/`
+- 프로젝트 밖(git 프로젝트가 아닌 곳)에서 새로 만드는 md 는 바탕화면(`[Environment]::GetFolderPath('Desktop')`)에 `YYMMDD_제목.md` 로 만든다. 위 제외 대상은 그대로 둔다.
+- 같은 작업을 다시 손볼 때는 새 폴더를 만들지 않고 같은 폴더에 다음 번호로 `N_차수_종류.md` 를 추가한다. 날짜가 바뀌어도 폴더 이름은 그대로 둔다.
+  - 예: `.claude/docs/261208_매칭등급/4_2차_계획서.md`, `5_2차_작업내역.md`
+- `CLAUDE.local.md` 한 줄: `- [YYMMDD] 무엇을 했는지 (티켓) — .claude/docs/YYMMDD_작업명/`
   - 상세 문서는 `@` 로 import 하지 않는다(매 세션 통째로 로드된다). 경로만 적는다.
 - rules 파일은 frontmatter `paths:` 에 그 작업에서 고친 파일을 적는다.
   ```
@@ -39,16 +40,16 @@
   paths:
     - "src/push/**"
   ---
-  # YYMMDD 작업명 (티켓)
+  # YYMMDD_작업명 (티켓)
   - 핵심 결정·주의점
-  - 상세: .claude/docs/YYMMDD 작업명/
+  - 상세: .claude/docs/YYMMDD_작업명/
   ```
 - `CLAUDE.local.md`·`.claude/` 가 git 에서 빠지는지 `git check-ignore` 로 확인한다. 안 빠지면 `.git/info/exclude` 에 넣는다(`.gitignore` 는 고치지 않는다).
 
 **커밋할 때 (커밋은 Claude 를 통해 한다)**
-1. `.claude/docs/` 안에서 위 형식에 안 맞는 md(사용자가 임의로 만든 것)를 이번 작업 폴더로 옮기고 `N 제목_종류.md` 로 이름을 바꾼다. 다른 문서의 경로 참조도 고친다.
+1. `.claude/docs/` 안에서 위 형식에 안 맞는 md(사용자가 임의로 만든 것)를 이번 작업 폴더로 옮기고 `N_제목_종류.md` 로 이름을 바꾼다. 다른 문서의 경로 참조도 고친다.
    - 어느 작업인지 애매하면 옮기지 말고 묻는다. `.claude/docs/` 밖의 md 는 건드리지 않는다.
-2. 작업내역(`2 xxx_작업내역.md`)을 이번 커밋 내용으로 갱신한다.
+2. 작업내역(`2_xxx_작업내역.md`)을 이번 커밋 내용으로 갱신한다.
 3. `CLAUDE.local.md` 맨 위에 한 줄 추가(같은 작업이면 그 줄을 고친다).
 4. rules 를 만들거나 고친다. `paths` 는 `git show --name-only HEAD` 의 파일에서 뽑는다.
 5. 커밋 결과와 함께 옮긴 문서·기록한 내용을 보고한다.
